@@ -239,6 +239,12 @@
 
     function markSetComplete() {
       const ex = exercises[currentIndex];
+      try {
+        const saved = JSON.parse(localStorage.getItem('gym_weights') || '{}');
+        saved[ex.name] = ex.currentWeight;
+        localStorage.setItem('gym_weights', JSON.stringify(saved));
+      } catch (e) {}
+
       document.getElementById('completeBtnText').innerText = "Guardando...";
 
       fetch('save_progress.php', {
@@ -256,7 +262,7 @@
       })
       .then(res => res.json())
       .then(data => {
-        document.getElementById('completeBtnText').innerText = "¡Guardado en Excel! ✓";
+        document.getElementById('completeBtnText').innerText = "¡Guardado! ✓";
         document.getElementById('completeBtnIcon').innerText = "🎉";
       })
       .catch(() => {
@@ -313,6 +319,13 @@
       renderExercise();
       toggleDrawer(false);
     }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('gym_weights') || '{}');
+      exercises.forEach(ex => {
+        if (saved[ex.name] !== undefined) ex.currentWeight = saved[ex.name];
+      });
+    } catch (e) {}
 
     // Init
     renderExercise();

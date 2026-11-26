@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>Sala de Trofeos - Gym Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 40%, #eff6ff 100%);
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .font-game { font-family: 'Space Grotesk', sans-serif; }
+    .btn-3d-amber {
+      background-color: #f59e0b;
+      border-bottom: 5px solid #b45309;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+      transition: all 0.1s ease-in-out;
+    }
+    .btn-3d-amber:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+    .btn-3d-slate {
+      background-color: #f1f5f9;
+      border-bottom: 4px solid #cbd5e1;
+      transition: all 0.1s ease-in-out;
+    }
+    .btn-3d-slate:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .card-game {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between max-w-md mx-auto relative overflow-x-hidden pb-24">
+
+  <!-- TOP HEADER -->
+  <header class="px-5 pt-5 pb-3 bg-white/80 backdrop-blur-md sticky top-0 z-20 border-b border-amber-100 flex items-center justify-between">
+    <button onclick="window.location.href='screen1_inicio.html'" class="btn-3d-slate px-3 py-1.5 rounded-xl text-xs font-black text-slate-700 flex items-center gap-1">
+      <span>← Volver</span>
+    </button>
+    <div class="text-center">
+      <span class="text-[10px] font-black uppercase tracking-wider text-amber-600 block">Récords & Progreso</span>
+      <h1 class="text-base font-black text-slate-800">🏆 Sala de Trofeos</h1>
+    </div>
+    <div class="w-16"></div>
+  </header>
+
+  <!-- MAIN TROPHY CONTENT -->
+  <main class="flex-1 px-5 py-4 space-y-4">
+
+    <!-- PODIO DE RÉCORDS PERSONALES (DATOS REALES GRAFICOS) -->
+    <section class="card-game p-5 border-2 border-amber-300 bg-gradient-to-b from-white to-amber-50/40">
+      <div class="text-center mb-4">
+        <span class="inline-block bg-amber-500 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider mb-1">
+          Top Marcas Personales
+        </span>
+        <h2 class="text-lg font-black text-slate-800">Tus Mayores Cargas</h2>
+      </div>
+
+      <!-- Podio Gráfico -->
+      <div class="grid grid-cols-3 gap-2 items-end text-center pt-2 pb-1">
+        <!-- 2nd: Remo en T (30kg) -->
+        <div class="flex flex-col items-center">
+          <span class="text-2xl mb-1">🥈</span>
+          <span class="text-[11px] font-black text-slate-700 leading-tight">Remo en T</span>
+          <span class="text-xs font-black text-amber-600 font-game mt-0.5">30 kg</span>
+          <div class="w-full h-16 bg-gradient-to-t from-slate-200 to-slate-100 rounded-t-xl mt-2 border-t-2 border-slate-300 flex items-center justify-center font-black text-slate-400 text-xs">
+            #2
+          </div>
+        </div>
+
+        <!-- 1st: Prensa (70kg) -->
+        <div class="flex flex-col items-center">
+          <span class="text-3xl mb-1 animate-bounce">🥇</span>
+          <span class="text-xs font-black text-slate-800 leading-tight">Prensa</span>
+          <span class="text-sm font-black text-amber-700 font-game mt-0.5 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">70 kg</span>
+          <div class="w-full h-24 bg-gradient-to-t from-amber-300 to-amber-200 rounded-t-xl mt-2 border-t-2 border-amber-400 flex items-center justify-center font-black text-amber-800 text-sm shadow-sm">
+            #1
+          </div>
+        </div>
+
+        <!-- 3rd: Banco Plano (20kg) -->
+        <div class="flex flex-col items-center">
+          <span class="text-2xl mb-1">🥉</span>
+          <span class="text-[11px] font-black text-slate-700 leading-tight">Banco Plano</span>
+          <span class="text-xs font-black text-amber-600 font-game mt-0.5">20 kg</span>
+          <div class="w-full h-12 bg-gradient-to-t from-amber-100 to-amber-50 rounded-t-xl mt-2 border-t-2 border-amber-200 flex items-center justify-center font-black text-amber-600 text-xs">
+            #3
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTRO POR DÍAS DE RUTINA -->
+    <section class="card-game p-4 border-2 border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xs font-black uppercase text-slate-500 tracking-wider">Histórico Semanal</h3>
+        <div class="flex gap-1">
+          <button onclick="filterDay(1)" id="tab1" class="px-2.5 py-1 rounded-xl text-xs font-black bg-amber-500 text-white shadow-sm">Día 1</button>
+          <button onclick="filterDay(2)" id="tab2" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Día 2</button>
+          <button onclick="filterDay(3)" id="tab3" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">Día 3</button>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Ejercicios -->
+      <div id="exerciseCardsContainer" class="space-y-2">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t-2 border-slate-100 px-6 py-2.5 z-30 flex items-center justify-around shadow-lg">
+    <a href="screen1_inicio.html" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-emerald-600 transition">
+      <span class="text-xl">🏠</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider">Inicio</span>
+    </a>
+    <a href="screen2_rutina_del_dia.html" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-emerald-600 transition">
+      <span class="text-xl">🏋️</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider">Rutina</span>
+    </a>
+    <a href="screen3_estadisticas.html" class="flex flex-col items-center gap-0.5 text-amber-600">
+      <span class="text-xl">🏆</span>
+      <span class="text-[10px] font-black uppercase tracking-wider">Trofeos</span>
+    </a>
+    <a href="screen4_recorrido.html" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-blue-600 transition">
+      <span class="text-xl">🗺️</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider">Mapa</span>
+    </a>
+  </nav>
+
+  <script>
+    const dayData = {
+      1: [
+        { name: "Sentadilla", pr: "5 kg", s1: "5", s2: "5", s3: "5", s4: "5" },
+        { name: "Press Inclinado", pr: "10 kg", s1: "5", s2: "10", s3: "10", s4: "5" },
+        { name: "Dorsalera al Pecho", pr: "6 kg", s1: "6", s2: "6", s3: "6", s4: "6" },
+        { name: "Press Militar", pr: "10 kg", s1: "5", s2: "10", s3: "10", s4: "7.5" },
+        { name: "Curl de Bíceps", pr: "10 kg", s1: "5", s2: "10", s3: "10", s4: "7.5" }
+      ],
+      2: [
+        { name: "Peso Muerto Rumano", pr: "10 kg", s1: "10", s2: "10", s3: "10", s4: "10" },
+        { name: "Remo en T", pr: "30 kg", s1: "30", s2: "30", s3: "30", s4: "30" },
+        { name: "Camilla de Cuádriceps", pr: "5 kg", s1: "5", s2: "5", s3: "5", s4: "5" },
+        { name: "Aperturas en Mariposa", pr: "10 kg", s1: "10", s2: "10", s3: "10", s4: "10" },
+        { name: "Vuelos Laterales Sentado", pr: "10 kg", s1: "5", s2: "10", s3: "10", s4: "7.5" },
+        { name: "Tríceps en Polea Triángulo", pr: "12.5 kg", s1: "10", s2: "12.5", s3: "12.5", s4: "10" },
+        { name: "Banco Scott Barra Z", pr: "5 kg", s1: "5", s2: "5", s3: "5", s4: "5" }
+      ],
+      3: [
+        { name: "Banco Plano", pr: "20 kg", s1: "15", s2: "15", s3: "20", s4: "15" },
+        { name: "Remo a una Mano Máquina", pr: "8 kg", s1: "8", s2: "8", s3: "8", s4: "8" },
+        { name: "Prensa", pr: "70 kg", s1: "50", s2: "60", s3: "70", s4: "60" },
+        { name: "Camilla de Isquios", pr: "5 kg", s1: "5", s2: "5", s3: "5", s4: "5" },
+        { name: "Vuelos Laterales", pr: "10 kg", s1: "5", s2: "10", s3: "10", s4: "7.5" },
+        { name: "Extensiones Tríceps Mancuerna", pr: "12.5 kg", s1: "10", s2: "10", s3: "12.5", s4: "10" }
+      ]
+    };
+
+    function filterDay(day) {
+      [1, 2, 3].forEach(d => {
+        const btn = document.getElementById('tab' + d);
+        if (d === day) {
+          btn.className = "px-2.5 py-1 rounded-xl text-xs font-black bg-amber-500 text-white shadow-sm";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600";
+        }
+      });
+
+      const container = document.getElementById('exerciseCardsContainer');
+      const list = dayData[day];
+      container.innerHTML = list.map(item => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-black text-slate-800 block">${item.name}</span>
+            <div class="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-400 font-bold">
+              <span>S1: ${item.s1}k</span>
+              <span>•</span>
+              <span>S2: ${item.s2}k</span>
+              <span>•</span>
+              <span>S3: ${item.s3}k</span>
+              <span>•</span>
+              <span class="text-slate-600 font-black">S4: ${item.s4}k</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-[9px] font-bold text-amber-600 uppercase block">Récord</span>
+            <span class="text-xs font-black text-amber-700 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">${item.pr}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Init
+    filterDay(1);
+  </script>
+
+</body>
+</html>

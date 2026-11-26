@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>Mi Recorrido - Gym Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #f0fdf4 50%, #fefce8 100%);
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .font-game { font-family: 'Space Grotesk', sans-serif; }
+    .btn-3d-blue {
+      background-color: #3b82f6;
+      border-bottom: 5px solid #1d4ed8;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      transition: all 0.1s ease-in-out;
+    }
+    .btn-3d-blue:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+    .btn-3d-slate {
+      background-color: #f1f5f9;
+      border-bottom: 4px solid #cbd5e1;
+      transition: all 0.1s ease-in-out;
+    }
+    .btn-3d-slate:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .node-3d-gold {
+      background: radial-gradient(circle at 30% 30%, #fde047, #eab308);
+      border-bottom: 6px solid #a16207;
+      box-shadow: 0 8px 16px rgba(234, 179, 8, 0.4);
+    }
+    .node-3d-completed {
+      background: radial-gradient(circle at 30% 30%, #34d399, #059669);
+      border-bottom: 6px solid #065f46;
+      box-shadow: 0 8px 16px rgba(5, 150, 105, 0.35);
+    }
+    .node-3d-green {
+      background: radial-gradient(circle at 30% 30%, #4ade80, #16a34a);
+      border-bottom: 6px solid #15803d;
+      box-shadow: 0 8px 16px rgba(22, 163, 74, 0.3);
+    }
+    .node-3d-slate {
+      background: #e2e8f0;
+      border-bottom: 6px solid #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between max-w-md mx-auto relative overflow-x-hidden pb-24">
+
+  <!-- TOP HEADER -->
+  <header class="px-5 pt-5 pb-3 bg-white/80 backdrop-blur-md sticky top-0 z-20 border-b border-blue-100 flex items-center justify-between">
+    <button onclick="window.location.href='screen1_inicio.html'" class="btn-3d-slate px-3 py-1.5 rounded-xl text-xs font-black text-slate-700 flex items-center gap-1">
+      <span>← Volver</span>
+    </button>
+    <div class="text-center">
+      <span class="text-[10px] font-black uppercase tracking-wider text-blue-600 block">Mapa de Aventura</span>
+      <h1 class="text-base font-black text-slate-800">🗺️ Mi Recorrido Gym</h1>
+    </div>
+    <div class="w-16"></div>
+  </header>
+
+  <!-- BANNER PROGRESO DE NOVIEMBRE -->
+  <div class="px-5 pt-3">
+    <div class="bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-600 rounded-2xl p-3.5 text-white shadow-md flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">🔥</span>
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-100 block">Racha Activa Noviembre</span>
+          <span class="text-xs font-bold">2 Completados ✓ · Hoy: 3º Entrenamiento</span>
+        </div>
+      </div>
+      <span class="bg-white/20 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-xl">
+        Nivel 3
+      </span>
+    </div>
+  </div>
+
+  <!-- GAMIFIED WINDING PATH (CANDY CRUSH / MARIO STYLE) -->
+  <main class="flex-1 px-4 py-4">
+    <!-- Path Container with exact coordinate matching -->
+    <div class="relative w-full max-w-[360px] mx-auto h-[630px]">
+
+      <!-- SVG Winding Path Background -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 630" fill="none">
+        <!-- Base Grey Dashed Road -->
+        <path d="M 180 570 C 270 540 270 480 270 460 C 270 380 90 430 90 350 C 90 270 260 320 260 240 C 260 160 100 210 100 130 C 100 60 180 80 180 40" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round" stroke-dasharray="8, 6" />
+        <!-- Completed Solid Green Road (from 1st to 3rd today) -->
+        <path d="M 180 570 C 270 540 270 480 270 460 C 270 380 90 430 90 350" stroke="#22c55e" stroke-width="12" stroke-linecap="round" />
+      </svg>
+
+      <!-- NODO 6: Meta Noviembre -->
+      <div class="absolute cursor-pointer opacity-70 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: 180px; top: 40px;" onclick="openNodeModal('Meta Noviembre', 'Meta de cierre de mes. ¡Sigue entrenando para desbloquearlo!', '🏆')">
+        <div class="w-14 h-14 rounded-2xl node-3d-slate flex items-center justify-center text-2xl shadow-sm">
+          🏆
+        </div>
+        <span class="text-[9px] font-black text-slate-400 mt-1 bg-white px-2 py-0.5 rounded-full border border-slate-200 whitespace-nowrap">Meta Noviembre</span>
+      </div>
+
+      <!-- NODO 5: 5º Entrenamiento -->
+      <div class="absolute cursor-pointer opacity-80 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: 100px; top: 130px;" onclick="openNodeModal('5º Entrenamiento', 'Próxima sesión: Día 3 de Rutina.', '🔒')">
+        <div class="w-14 h-14 rounded-2xl node-3d-slate flex items-center justify-center text-xl text-slate-500 shadow-sm font-black">
+          5
+        </div>
+        <span class="text-[9px] font-black text-slate-400 mt-1 bg-white px-2 py-0.5 rounded-full border border-slate-200 whitespace-nowrap">5º Entrenamiento</span>
+      </div>
+
+      <!-- NODO 4: 4º Entrenamiento -->
+      <div class="absolute cursor-pointer opacity-90 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: 260px; top: 240px;" onclick="openNodeModal('4º Entrenamiento', 'Próxima sesión: Día 2 de Rutina.', '⏳')">
+        <div class="w-14 h-14 rounded-2xl node-3d-green flex items-center justify-center text-xl text-white shadow-md font-black">
+          4
+        </div>
+        <span class="text-[9px] font-black text-slate-600 mt-1 bg-white px-2 py-0.5 rounded-full border border-emerald-200 whitespace-nowrap">4º Entrenamiento</span>
+      </div>
+
+      <!-- NODO 3: HOY (3º ENTRENAMIENTO) - ACTIVE HERO NODE -->
+      <div class="absolute cursor-pointer -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10" style="left: 90px; top: 350px;" onclick="window.location.href='screen2_rutina_del_dia.html'">
+        <div class="relative">
+          <div class="w-18 h-18 p-4 rounded-3xl node-3d-gold flex items-center justify-center text-3xl text-amber-900 shadow-xl active:scale-95 transition animate-bounce">
+            ⭐
+          </div>
+          <span class="absolute -top-2 -right-2 bg-red-500 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-full border-2 border-white shadow-sm">
+            HOY
+          </span>
+        </div>
+        <div class="text-center mt-1">
+          <span class="text-[11px] font-black text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border-2 border-amber-300 shadow-sm block whitespace-nowrap">
+            3º DÍA (HOY)
+          </span>
+          <span class="text-[9px] font-extrabold text-emerald-700 block mt-0.5 whitespace-nowrap">Día 1 de Rutina</span>
+        </div>
+      </div>
+
+      <!-- NODO 2: 2º ENTRENAMIENTO (MARTES 24 NOV) - COMPLETADO ✓ -->
+      <div class="absolute cursor-pointer -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: 270px; top: 460px;" onclick="openNodeModal('2º Entrenamiento · Mar 24', '¡Completado! Registrado Día 3 de rutina.', '✅')">
+        <div class="relative">
+          <div class="w-14 h-14 rounded-2xl node-3d-completed flex items-center justify-center text-xl text-white shadow-md active:scale-95 transition">
+            ✓
+          </div>
+          <span class="absolute -top-1 -right-1 bg-emerald-700 text-white text-[8px] font-black uppercase px-1.5 py-0.2 rounded-full border border-white">
+            HECHO
+          </span>
+        </div>
+        <div class="text-center mt-1">
+          <span class="text-[10px] font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 block whitespace-nowrap">
+            2º DÍA · Mar 24 ✓
+          </span>
+          <span class="text-[9px] font-bold text-slate-500 whitespace-nowrap">Día 3 de Rutina</span>
+        </div>
+      </div>
+
+      <!-- NODO 1: 1º ENTRENAMIENTO (JUEVES 19 NOV) - COMPLETADO ✓ -->
+      <div class="absolute cursor-pointer -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: 180px; top: 570px;" onclick="openNodeModal('1º Entrenamiento · Jue 19', '¡Completado! Registrado Día 2 de rutina.', '✅')">
+        <div class="relative">
+          <div class="w-14 h-14 rounded-2xl node-3d-completed flex items-center justify-center text-xl text-white shadow-md active:scale-95 transition">
+            ✓
+          </div>
+          <span class="absolute -top-1 -right-1 bg-emerald-700 text-white text-[8px] font-black uppercase px-1.5 py-0.2 rounded-full border border-white">
+            HECHO
+          </span>
+        </div>
+        <div class="text-center mt-1">
+          <span class="text-[10px] font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300 block whitespace-nowrap">
+            1º DÍA · Jue 19 ✓
+          </span>
+          <span class="text-[9px] font-bold text-slate-500 whitespace-nowrap">Día 2 de Rutina</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL DE INFORMACIÓN DE NODO -->
+  <div id="nodeModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 hidden flex items-center justify-center p-5">
+    <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center border-2 border-slate-200 shadow-2xl">
+      <div id="modalIcon" class="text-4xl mb-2">⭐</div>
+      <h3 id="modalTitle" class="text-lg font-black text-slate-800 mb-1">Misión</h3>
+      <p id="modalDesc" class="text-xs font-bold text-slate-500 mb-4">Detalle</p>
+      <button onclick="closeNodeModal()" class="btn-3d-blue w-full py-2.5 rounded-xl text-white text-xs font-black uppercase">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t-2 border-slate-100 px-6 py-2.5 z-30 flex items-center justify-around shadow-lg">
+    <a href="screen1_inicio.html" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-emerald-600 transition">
+      <span class="text-xl">🏠</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider">Inicio</span>
+    </a>
+    <a href="screen2_rutina_del_dia.html" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-emerald-600 transition">
+      <span class="text-xl">🏋️</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider">Rutina</span>
+    </a>
+    <a href="screen3_estadisticas.html" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-amber-600 transition">
+      <span class="text-xl">🏆</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider">Trofeos</span>
+    </a>
+    <a href="screen4_recorrido.html" class="flex flex-col items-center gap-0.5 text-blue-600">
+      <span class="text-xl">🗺️</span>
+      <span class="text-[10px] font-black uppercase tracking-wider">Mapa</span>
+    </a>
+  </nav>
+
+  <script>
+    function openNodeModal(title, desc, icon) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+      document.getElementById('modalIcon').innerText = icon;
+      document.getElementById('nodeModal').classList.remove('hidden');
+    }
+    function closeNodeModal() {
+      document.getElementById('nodeModal').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
